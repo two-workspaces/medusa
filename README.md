@@ -36,7 +36,8 @@ Four services from one repo. The Medusa image is built from a stock `create-medu
 
 Notes and limits:
 
-- Uploads use Medusa's local file provider on the `/app/static` volume. For a CDN-backed store, switch to the S3 file provider with a Railway bucket.
+- Uploads use Medusa's local file provider on the `/app/static` volume, and the worker reads files from the server at `MEDUSA_BACKEND_URL`. If you add your own domain, set `MEDUSA_BACKEND_URL` to it on both `server` and `worker`. For a CDN-backed store, switch to the S3 file provider.
+- **Deployed before 25 December 2026?** Add `MEDUSA_BACKEND_URL` = `https://${{server.RAILWAY_PUBLIC_DOMAIN}}` to the `worker` service, or product and order exports keep failing. Images uploaded before the update keep their broken `http://localhost:9000` address: upload them again.
 - Postgres on Railway's private network has no TLS, so the config disables SSL for the database connection. Set `DATABASE_SSL=true` if you point it at an external TLS database.
 - Since Medusa 2.21 every Store API route returns only the fields on its allowlist, and silently drops anything else a storefront asks for in `fields`. The change closes a leak where a public route could expand into private data. If your storefront relied on extra fields, add them back for that route with the `allowFields` middleware in `src/api/middlewares.ts` (see the [2.21.0 release notes](https://github.com/medusajs/medusa/releases/tag/v2.21.0)).
 - Give the server 1 GB of RAM or more; the worker is lighter.

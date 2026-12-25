@@ -3,6 +3,22 @@ import { loadEnv, defineConfig } from "@medusajs/framework/utils"
 loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
 const redisUrl = process.env.REDIS_URL
+const backendUrl = process.env.MEDUSA_BACKEND_URL?.replace(/\/+$/, "")
+
+// Without backend_url every uploaded image gets a http://localhost:9000 address.
+// Our provider is Medusa's local one, plus a worker that can read the server's files.
+const fileModule = {
+  resolve: "@medusajs/medusa/file",
+  options: {
+    providers: [
+      {
+        resolve: "./src/modules/local-files",
+        id: "local",
+        options: backendUrl ? { backend_url: `${backendUrl}/static` } : {},
+      },
+    ],
+  },
+}
 
 module.exports = defineConfig({
   projectConfig: {
@@ -29,6 +45,7 @@ module.exports = defineConfig({
   // events, workflows, cache and locks (the in-memory defaults are per-process).
   modules: redisUrl
     ? [
+        fileModule,
         {
           resolve: "@medusajs/medusa/caching",
           options: {
@@ -58,5 +75,5 @@ module.exports = defineConfig({
           },
         },
       ]
-    : [],
+    : [fileModule],
 })
