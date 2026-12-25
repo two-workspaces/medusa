@@ -9,8 +9,8 @@ import { LocalFileService } from "@medusajs/file-local"
 /**
  * Medusa's local file provider, made to work with a separate worker.
  *
- * Files live on the server's volume, and Railway volumes can't be shared. Exports and
- * imports write a file on the server and finish on the worker, which then failed with
+ * Files live on the server's volume, and Railway volumes can't be shared. An export
+ * is written on the server and finished on the worker, which then failed with
  * "File with key ... not found". So a file that isn't on this disk is read from the
  * server, at the same /static address the download link uses.
  */
