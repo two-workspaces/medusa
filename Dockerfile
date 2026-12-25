@@ -10,6 +10,12 @@ RUN grep -q "\"@medusajs/medusa\": \"${MEDUSA_VERSION}\"" package.json \
  && npm install --no-audit --no-fund
 COPY . .
 RUN npx medusa build && cd .medusa/server && npm install --omit=dev --no-audit --no-fund
+# Medusa's own fix for a denial of service in every v2 release before 2.25.4: a crafted query
+# string could block the server, on any route and without an account (medusajs/medusa#18531).
+# Same one-line change as their patch for 2.15.3-2.22.7. Fails the build if the line is gone.
+RUN f=.medusa/server/node_modules/@medusajs/medusa/dist/loaders/api.js \
+ && [ "$(grep -c 'arrayLimit: Infinity' "$f")" = 1 ] \
+ && sed -i 's/arrayLimit: Infinity/arrayLimit: 1000/' "$f" && grep -q 'arrayLimit: 1000' "$f"
 
 FROM node:22-bookworm-slim
 WORKDIR /app
