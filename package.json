@@ -19,23 +19,23 @@
     "predeploy": "medusa db:migrate"
   },
   "dependencies": {
-    "@medusajs/admin-sdk": "2.22.6",
-    "@medusajs/cli": "2.22.6",
-    "@medusajs/framework": "2.22.6",
-    "@medusajs/medusa": "2.22.6"
+    "@medusajs/admin-sdk": "2.25.4",
+    "@medusajs/cli": "2.25.4",
+    "@medusajs/framework": "2.25.4",
+    "@medusajs/medusa": "2.25.4"
   },
   "devDependencies": {
-    "@medusajs/test-utils": "2.22.6",
+    "@medusajs/test-utils": "2.25.4",
     "@swc/core": "^1.7.28",
     "@types/node": "^20.12.11",
-    "@types/react": "^18.3.2",
-    "@types/react-dom": "^18.2.25",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "prop-types": "^15.8.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.6.2",
-    "vite": "^5.4.14"
+    "vite": "^8.3.8"
   },
   "engines": {
     "node": ">=22.22.0"
